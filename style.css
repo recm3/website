@@ -8,41 +8,63 @@
 
 /* The side navigation menu */
 .sidebar {
-  margin: 0;
-  padding: 0;
   width: 200px;
-  background-color: #f1f1f1;
   position: fixed;
-  height: 100%;
-  overflow: auto;
+  z-index: 1;
+  top: 20px;
+  left: 170px;
+  background: #eee;
+  overflow-x: hidden;
+  padding: 8px 0;
 }
 
 /* Sidebar links */
 .sidebar a {
-  display: block;
-  color: black;
-  padding: 16px;
+  /* padding: 6px 8px 6px 16px; */
   text-decoration: none;
+  font-size: 25px;
+  color: #2196F3;
+  display: block;
 }
 
 /* Active/current link */
-.sidebar a.active {
-  background-color: #04AA6D;
-  color: white;
+.sidebar a:hover {
+  color: #064579;
+}
+
+.sidebar a img {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* For the igloo logo in the sidebar */
+.logo{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+.main {
+  margin-left: 370px; /* Same width as the sidebar + left position in px */
+  margin-right: 370px;
+  font-size: 20px; /* Increased text to enable scrolling */
+  padding: 0px 10px;
 }
 
 /* Links on mouse-over */
-.sidebar a:hover:not(.active) {
+/* .sidebar a:hover:not(.active) {
   background-color: #555;
   color: white;
-}
+} */
 
 /* Page content. The value of the margin-left property should match the value of the sidebar's width property */
-div.content {
+/* div.content {
   margin-left: 200px;
   padding: 1px 16px;
   height: 1000px;
-}
+} */
 
 /* On screens that are less than 700px wide, make the sidebar into a topbar */
 /* @media screen and (max-width: 700px) {
@@ -55,10 +77,8 @@ div.content {
   div.content {margin-left: 0;}
 } */
 
-/* On screens that are less than 400px, display the bar vertically, instead of horizontally */
-@media screen and (max-width: 400px) {
-  .sidebar a {
-    text-align: center;
-    float: none;
-  }
+/* On screens that are less than 450px, display the bar vertically, instead of horizontally */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
 }
