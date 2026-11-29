@@ -11,7 +11,7 @@
   width: 200px;
   position: fixed;
   z-index: 1;
-  top: 20px;
+  top: 100px;
   left: 170px;
   background: #eee;
   overflow-x: hidden;
@@ -36,6 +36,10 @@
   display: block;
   margin: 0;
   padding: 0;
+}
+
+.sidebar a.active img {
+  filter: brightness(0.85);
 }
 
 /* For the igloo logo in the sidebar */
