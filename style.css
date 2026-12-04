@@ -6,6 +6,54 @@
   font-family: Verdana
 } */
 
+/*container code.... soon to edit*/
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "menu header picture"
+    "menu content picture"
+    "menu footer picture";
+
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr) 350px;
+  gap: 3px;
+  background-color: dodgerblue;
+  padding: 5px;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.container div {
+  background-color: white;
+  padding: 10px;
+}
+
+.container div.header {
+  grid-area: header;
+  text-align: center;
+}
+
+.container div.menu {
+  grid-area: menu;
+}
+
+.container div.content {
+  grid-area: content;
+  text-align: left;
+}
+
+.container div.footer {
+  grid-area: footer;
+  text-align: center;  
+}
+
+.container div.picture {
+  grid-area: picture;
+  overflow: hidden;
+  min-width: 0;
+}
+
 /* The side navigation menu */
 .sidebar {
   width: 200px;
@@ -51,8 +99,8 @@
 }
 
 .main {
-  margin-left: 370px; /* Same width as the sidebar + left position in px */
-  margin-right: 370px;
+  /* margin-left: 370px;  Same width as the sidebar + left position in px
+  margin-right: 370px; */
   font-size: 20px; /* Increased text to enable scrolling */
   padding: 0px 10px;
 }
