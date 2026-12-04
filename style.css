@@ -13,7 +13,7 @@
   grid-template-areas:
     "menu header picture"
     "menu content picture"
-    "menu footer picture";
+    "menu content picture";
 
   grid-template-columns: minmax(0, 350px) minmax(0, 1fr) 350px;
   gap: 3px;
