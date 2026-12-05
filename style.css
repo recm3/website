@@ -17,7 +17,7 @@
 
   grid-template-columns: minmax(0, 350px) minmax(0, 1fr) 350px;
   gap: 3px;
-  background-color: dodgerblue;
+  background-color: white;
   padding: 5px;
 
   width: 100%;
