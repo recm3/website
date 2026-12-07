@@ -51,7 +51,9 @@ body {
   grid-area: content;
   text-align: left;
   min-height: 0;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* doesnt scroll */
 }
 
 .container div.footer {
@@ -126,6 +128,9 @@ body {
 }
 
 .main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   /* margin-left: 370px;  Same width as the sidebar + left position in px
   margin-right: 370px; */
   font-size: 20px; /* Increased text to enable scrolling */
@@ -165,8 +170,8 @@ body {
 @media screen and (max-width: 1000px) {
   .container {
     grid-template-areas: 
-      "menu" "header"
-      "menu" "content";
+      "menu header"
+      "menu content";
     grid-template-columns: 220px minmax(0, 1fr);
   }
 
