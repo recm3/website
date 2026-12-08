@@ -1,15 +1,12 @@
-/* body {
-  margin: 0;
-  padding: 0;
-  background-color: rgb(180, 188, 221);
-  color: black;
-  font-family: Verdana
-} */
 
-/*container code.... soon to edit*/
 
 body {
   margin: 0;
+}
+
+@font-face {
+  font-family: fixedsys;
+  src: url(fixedsysEXfont.ttf);
 }
 
 .container {
@@ -34,9 +31,14 @@ body {
   padding: 10px;
 }
 
-.container div.header {
+.container div.header h2{
+  font-family: fixedsys;
+  font-size: 64px;
+  font-weight: normal;
+  font-style: normal;
+  margin-left: 10%;
   grid-area: header;
-  text-align: center;
+  text-align: left;
 }
 
 .container div.menu {
@@ -79,7 +81,7 @@ body {
   display:contents;
 }
 
-/* The side navigation menu */
+/* the side navigation menu */
 .container div.sidebar {
   width: 200px; /* matches the button images */
   margin: auto;
@@ -88,16 +90,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Sidebar links */
+/* sidebar links */
 .sidebar a {
-  /* padding: 6px 8px 6px 16px; */
   text-decoration: none;
   font-size: 25px;
   color: #2196F3;
   display: block;
 }
 
-/* Active/current link */
+/* active/current link */
 .sidebar a:hover {
   color: #064579;
 }
@@ -112,7 +113,7 @@ body {
   filter: brightness(0.85);
 }
 
-/* For the igloo logo in the sidebar */
+/* for the igloo logo in the sidebar */
 .logo{
   display: block;
   margin-left: auto;
@@ -121,6 +122,11 @@ body {
 }
 
 .page-title{
+  font-family: fixedsys;
+  font-size: 48px;
+  font-weight: normal;
+  font-style: normal;
+  
   text-align: center;
   margin-top: 0;
   padding-bottom: 10px;
@@ -128,40 +134,18 @@ body {
 }
 
 .main {
+  font-family: fixedsys;
+  font-size: 16px;
+  font-weight: normal; /* keeps aspect ratio intact */
+  letter-spacing: 0px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  /* margin-left: 370px;  Same width as the sidebar + left position in px
-  margin-right: 370px; */
-  font-size: 20px; /* Increased text to enable scrolling */
   padding: 0px 10px;
 }
 
-/* Links on mouse-over */
-/* .sidebar a:hover:not(.active) {
-  background-color: #555;
-  color: white;
-} */
-
-/* Page content. The value of the margin-left property should match the value of the sidebar's width property */
-/* div.content {
-  margin-left: 200px;
-  padding: 1px 16px;
-  height: 1000px;
-} */
-
-/* On screens that are less than 700px wide, make the sidebar into a topbar */
-/* @media screen and (max-width: 700px) {
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-  }
-  .sidebar a {float: left;}
-  div.content {margin-left: 0;}
-} */
-
-/* On screens that are less than 450px, display the bar vertically, instead of horizontally */
+/* on screens that are less than 450px, 
+display the bar vertically, instead of horizontally */
 @media screen and (max-height: 450px) {
   .sidebar {padding-top: 15px;}
   .sidebar a {font-size: 18px;}
