@@ -31,14 +31,19 @@ body {
   padding: 10px;
 }
 
+.container div.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  grid-area: header;
+} 
+
 .container div.header h2{
   font-family: fixedsys;
   font-size: 64px;
   font-weight: normal;
   font-style: normal;
-  margin-left: 10%;
-  grid-area: header;
-  text-align: left;
 }
 
 .container div.menu {
