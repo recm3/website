@@ -25,19 +25,34 @@ function getRouteName()
 // keeps header in the page
 function hoistTitle()
 {
-    const content = document.getElementById("content");
-    const wrapper = content.parentElement;
+    // const content = document.getElementById("content");
+    // const wrapper = content.parentElement;
 
-    // removes heading from prev page
-    wrapper.querySelectorAll(":scope > .page-title").forEach(el => el.remove());
+    // // removes heading from prev page
+    // wrapper.querySelectorAll(":scope > .page-title").forEach(el => el.remove());
 
-    const first = content.firstElementChild;
-    if (first && /^H[12]$/.test(first.tagName))
-    {
-        first.classList.add("page-title");
-        wrapper.insertBefore(first, content);
-    }
+    // const first = content.firstElementChild;
+    // if (first && /^H[12]$/.test(first.tagName))
+    // {
+    //     first.classList.add("page-title");
+    //     wrapper.insertBefore(first, content);
+    // }
 } 
+
+function onScrollHeader()
+{
+    var header = document.getElementById("header");
+    var sticky = header.offsetTop;
+
+    if (window.scrollY > sticky)
+    {
+        header.classList.add("sticky");
+    }
+    else
+    {
+        header.classList.remove("sticky");
+    }
+}
 
 // show page that matches URL
 async function renderRoute()
@@ -96,6 +111,8 @@ async function init()
 
     // also runs once on first page load
     renderRoute();
+
+    window.addEventListener("scroll", onScrollHeader);
 }
 
 init();
