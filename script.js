@@ -22,6 +22,16 @@ function getRouteName()
     return location.hash.replace(/^#\/?/, "") || DEFAULT_ROUTE;
 }
 
+// marks pages that are too tall to fit on screen
+function checkPageLength()
+{
+    const header = document.querySelector(".header");
+    const main = document.getElementById("content");
+    // 23 is the borders and padding around them
+    const isLong = header.offsetHeight + main.offsetHeight + 23 > window.innerHeight;
+    main.parentElement.classList.toggle("long", isLong);
+}
+
 // show page that matches URL
 async function renderRoute()
 {
@@ -54,7 +64,7 @@ async function renderRoute()
         console.error("Failed to load", route.file, err);
     }
 
-    document.querySelector(".middle").scrollTo(0, 0);
+    window.scrollTo(0, 0);
 }
 
 function highlightActiveLink(name)
@@ -75,6 +85,10 @@ async function init()
 
     // also runs once on first page load
     renderRoute();
+
+    // rechecks when the page changes, images load, or the window resizes
+    new ResizeObserver(checkPageLength).observe(document.getElementById("content"));
+    window.addEventListener("resize", checkPageLength);
 }
 
 init();

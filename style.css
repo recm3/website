@@ -1,8 +1,27 @@
 
 
+html {
+  scrollbar-gutter: stable; /* doesnt shift page */
+  background-color: dodgerblue;
+}
+
 body {
   margin: 0;
 }
+
+/* keeps blue border */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-color: dodgerblue;
+  z-index: 10;
+}
+body::before {top: 0;}
+body::after {bottom: 0;}
 
 @font-face {
   font-family: fixedsys;
@@ -15,13 +34,14 @@ body {
     "menu middle picture";
 
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 220px minmax(0, 1fr) 350px;
+  /* make the width even so that the pixel font doesnt get fucked */
+  grid-template-columns: 220px round(down, 100% - 576px, 2px) minmax(350px, 1fr);
   gap: 3px;
   background-color: dodgerblue;
   padding: 5px;
 
   width: 100%;
-  height: 100vh; /* so page never scrolls */
+  min-height: 100vh; /* entire window scrolls kinda */
   box-sizing: border-box;
 }
 
@@ -34,9 +54,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 21px;
   position: sticky; /* stays put while content slides over it */
-  top: 0;
+  top: 5px;
   z-index: 0;
 } 
 
@@ -45,32 +65,39 @@ body {
   font-size: 64px;
   font-weight: normal;
   font-style: normal;
+  width: 416px;
+  line-height: 65px;
 }
 
 .container div.menu {
   grid-area: menu;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  position: sticky;
+  top: 5px;
+  align-self: start;
+  height: calc(100vh - 10px);
+  box-sizing: border-box;
   overflow-y: auto;
 }
 
-/* the middle column is the part that scrolls */
+/* header and page content */
 .container div.middle {
   grid-area: middle;
-  min-height: 0;
-  overflow-y: auto;
   padding: 0;
 }
 
 .container div.content {
   position: relative;
   z-index: 1; /*content renders above the logo */
-  min-height: 100%;
   box-sizing: border-box;
   text-align: left;
   border-top: 3px solid dodgerblue;
   padding-top: 0;
+}
+
+.container div.content.long {
+  min-height: calc(100vh - 10px);
 }
 
 .container div.footer {
@@ -81,7 +108,11 @@ body {
 .container div.picture {
   grid-area: picture;
   min-width: 0;
-  min-height: 0;
+  position: sticky;
+  top: 5px;
+  align-self: start;
+  height: calc(100vh - 10px);
+  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -144,7 +175,7 @@ body {
   
   text-align: center;
   position: sticky; /* sticks once it reaches the top */
-  top: 0;
+  top: 5px;
   background-color: white;
   margin: 0 0 16px;
   padding: 10px 0;
@@ -170,7 +201,7 @@ display the bar vertically, instead of horizontally */
   .container {
     grid-template-areas: 
       "menu middle";
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 220px round(down, 100% - 223px, 2px);
   }
 
   .container div.picture {
