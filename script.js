@@ -22,25 +22,6 @@ function getRouteName()
     return location.hash.replace(/^#\/?/, "") || DEFAULT_ROUTE;
 }
 
-function onScrollHeader()
-{
-    const content = document.getElementById("content");
-    const header = document.querySelector(".header");
-    // 8 is the containers padding and gap added together
-    const height = header.offsetHeight + 8;
-    // hides if there is room to scroll afterwards, which avoids flickering
-    const longEnough = content.scrollHeight - content.clientHeight > height + 50;
-
-    if (content.scrollTop > 50 && longEnough && !header.style.marginTop)
-    {
-        header.style.marginTop = '-${height}px';
-    }
-    else if (content.scrollTop === 0)
-    {
-        header.style.marginTop = "";
-    }
-}
-
 // show page that matches URL
 async function renderRoute()
 {
@@ -52,7 +33,7 @@ async function renderRoute()
 
     if (!route)
     {
-        content.innerHTML = '<h2>Page not found</h2><p><a href="#/home">Go home</a></p>';
+        content.innerHTML = '<h2 class="page-title">Page not found</h2><p><a href="#/home">Go home</a></p>';
         document.title = "not found | recme";
         return;
     }
@@ -69,11 +50,11 @@ async function renderRoute()
     }
     catch (err)
     {
-        content.innerHTML = "<h2>Couldn't load this page</h2>";
+        content.innerHTML = '<h2 class="page-title">Couldn&#39;t load this page</h2>';
         console.error("Failed to load", route.file, err);
     }
 
-    content.scrollTo(0, 0);
+    document.querySelector(".middle").scrollTo(0, 0);
 }
 
 function highlightActiveLink(name)
@@ -94,8 +75,6 @@ async function init()
 
     // also runs once on first page load
     renderRoute();
-
-    document.getElementById("content").addEventListener("scroll", onScrollHeader);
 }
 
 init();
