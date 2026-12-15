@@ -60,6 +60,7 @@ body::after {bottom: 0;}
   z-index: 0;
 } 
 
+/* TITLE HEADER */
 .container div.header h2{
   font-family: fixedsys;
   font-size: 64px;
@@ -167,6 +168,7 @@ body::after {bottom: 0;}
   width: 50%;
 }
 
+/* SUBTITLE HEADER */
 .page-title{
   font-family: fixedsys;
   font-size: 48px;
@@ -182,12 +184,66 @@ body::after {bottom: 0;}
   border-bottom: 2px solid dodgerblue;  
 }
 
+/* MAIN TEXT */
 .main {
   font-family: fixedsys;
-  font-size: 16px;
+  font-size: 32px; /* 16px is the smallest size */
   font-weight: normal; /* keeps aspect ratio intact */
   letter-spacing: 0px;
   padding: 0px 10px;
+}
+
+/* ABOUT PAGE */
+.about-layout {
+  display: flex;
+  align-items: center; /* vertically centers the text next to the image */
+  gap: 40px;
+  padding: 30px 0;
+}
+
+.about-layout img {
+  width: 45%;
+  max-width: 431px; /* me.PNG's real width, so it never gets blurry */
+  height: auto;
+  flex-shrink: 0;
+}
+
+.about-layout p {
+  flex: 1; /* text takes the remaining space */
+  margin: 0;
+}
+
+/* BLOG PAGE*/
+.post-list p {
+  margin: 0 0 16px;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body pre {
+  overflow-x: auto;
+}
+
+.post-body h1 {
+  font-size: 64px;
+  margin: 0 0 16px;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 65px;
+}
+
+.post-body h2 {
+  
+  font-size: 32px;
+  border-bottom: 2px solid dodgerblue;
+}
+
+.post-body h3 {
+  font-size: 32px;
+  text-decoration: underline;
 }
 
 /* on screens that are less than 450px, 

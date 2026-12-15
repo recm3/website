@@ -32,12 +32,65 @@ function checkPageLength()
     main.parentElement.classList.toggle("long", isLong);
 }
 
+async function renderBlog(name)
+{
+    const content = document.getElementById("content");
+    const file = name.split("/")[1];
+
+    try
+    {
+        if (!file)
+        {
+            // looks for the list of posts 
+            const response = await fetch("posts/posts.json");
+            if (!response.ok)
+            {
+                throw new Error(response.status)
+            }
+            const posts = await response.json();
+            content.innerHTML = '<h2 class="page-title">BLOG</h2><div class="post-list">' +
+            posts.map(post => `<p>${post.date} - <a href="#/blog/${post.file}">${post.title}</a></p>`).join("") +
+            '</div>';
+        }
+        else
+        {
+            const response = await fetch(`posts/${encodeURIComponent(file)}.md`);
+
+            if (!response.ok)
+            {
+                throw new Error(response.status);
+            } 
+            const markdown = await response.text();
+            content.innerHTML = '<h2 class="page-title">BLOG</h2><div class="post-body">' +
+                marked.parse(markdown) +
+                '</div><p><a href="#/blog">&larr; back to blog</a></p>';
+        }
+        document.title = "blog | recme";
+    }
+    catch (err)
+    {
+        content.innerHTML = '<h2 class="page-title">Couldn&#39;t load this page</h2>';
+        console.error("Failed to load blog", name, err);
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
 // show page that matches URL
 async function renderRoute()
 {
     const content = document.getElementById("content");
     const name = getRouteName();
     const route = routes[name];
+
+    // blog logic
+    if (name === "blog" || name.startsWith("blog/"))
+    {
+        highlightActiveLink("blog");
+        await renderBlog(name);
+        return;
+    }
 
     highlightActiveLink(name);
 
