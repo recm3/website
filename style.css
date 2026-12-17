@@ -58,6 +58,12 @@ body::after {bottom: 0;}
   position: sticky; /* stays put while content slides over it */
   top: 5px;
   z-index: 0;
+
+  /* bg */
+  background-image: url(bannerbg.PNG), url(bannerbgblue.PNG);
+  background-repeat: repeat-x, repeat-x;
+  background-position: left bottom, left top;
+  image-rendering: pixelated;
 } 
 
 /* TITLE HEADER */
@@ -68,6 +74,23 @@ body::after {bottom: 0;}
   font-style: normal;
   width: 416px;
   line-height: 65px;
+  color: #fff;
+  position: relative;
+  /* outline */
+  --o: 4px;
+  }
+
+/* outline of TITLE HEADER */
+.container div.header h2::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #000;
+  -webkit-text-stroke: calc(2 * var(--o)) #000;
+  paint-order: stroke fill;
+  opacity: 0.7; 
+  pointer-events: none;
 }
 
 .container div.menu {
@@ -246,14 +269,13 @@ body::after {bottom: 0;}
   text-decoration: underline;
 }
 
-/* on screens that are less than 450px, 
-display the bar vertically, instead of horizontally */
 @media screen and (max-height: 450px) {
   .sidebar {padding-top: 15px;}
   .sidebar a {font-size: 18px;}
 }
 
-@media screen and (max-width: 1000px) {
+/* alters the site to remove the rightmost column when width is small */
+@media screen and (max-width: 1500px) {
   .container {
     grid-template-areas: 
       "menu middle";
