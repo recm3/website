@@ -60,11 +60,19 @@ body::after {bottom: 0;}
   z-index: 0;
 
   /* bg */
-  background-image: url(bannerbg.PNG), url(bannerbgblue.PNG);
-  background-repeat: repeat-x, repeat-x;
-  background-position: left bottom, left top;
+  background-image: url(bannerbg.PNG), url(cloud_big.png), url(cloud_small.png), url(bannerbgblue.PNG);
+  background-repeat: repeat-x;
+  background-size: auto, 600px auto, 600px auto, auto;
+  background-position: left bottom, 0 10px, 0 0, left top;
   image-rendering: pixelated;
+
+  animation: scroll-clouds 40s linear infinite;
 } 
+
+@keyframes scroll-clouds {
+  from { background-position: left bottom, 0 10px, 0 0, left top; }
+  to { background-position: left bottom, 1200px 10px, 600px 0, left top; }
+}
 
 /* TITLE HEADER */
 .container div.header h2{
