@@ -202,6 +202,59 @@ body::after {bottom: 0;}
   width: 50%;
 }
 
+/* sidebar water bobbing animations */
+.container div.menu {
+  background:
+    linear-gradient(#14589c, #0b2f66 45%, #05173a);
+  animation: water-drift 14s linear infinite;
+}
+
+@keyframes water-drift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 80px 0, -80px 0, 0 0;}
+}
+
+.sidebar a { margin-bottom: 4px; }
+.sidebar a.logo { margin-bottom: 9px; }
+
+/* disables scroll bar from showing up due to last sidebar element */
+.container div.sidebar {
+  overflow: visible;
+  padding-bottom: 14px;
+}
+
+.sidebar a img {
+  filter: drop-shadow(5px 5px 0 rgba(0, 8, 30, 0.45));
+  animation: bob 4s ease-in-out infinite;
+  transition: scale 0.15s;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(5px) rotate(1deg); }
+}
+
+/* different start times so they don't move in sync */
+.sidebar a:nth-of-type(2n) img { animation-delay: -1.3s; }
+.sidebar a:nth-of-type(3n) img { animation-delay: -2.6s; animation-duration: 4.6s; }
+.sidebar a:nth-of-type(5n) img { animation-delay: -0.7s; animation-duration: 3.6s; }
+
+.sidebar a:hover img,
+/* .sidebar a:focus-visible img { scale: 1.04; } */
+
+/* current page: pushed down into the water */
+.sidebar a.active img {
+  filter: brightness(0.8) drop-shadow(0 2px 0 rgba(0, 8, 30, 0.45));
+  translate: 0 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container div.menu,
+  .sidebar a img { animation: none; }
+}
+
+
+
 /* SUBTITLE HEADER */
 .page-title{
   font-family: fixedsys;
