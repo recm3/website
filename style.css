@@ -60,7 +60,10 @@ body::after {bottom: 0;}
   z-index: 0;
 
   /* bg */
-  background-image: url(bannerbg.PNG), url(cloud_big.png), url(cloud_small.png), url(bannerbgblue.PNG);
+  background-image: url(assets/site/bannerbg.PNG), 
+                    url(assets/site/cloud_big.png), 
+                    url(assets/site/cloud_small.png), 
+                    url(assets/site/bannerbgblue.PNG);
   background-repeat: repeat-x;
   background-size: auto, 600px auto, 600px auto, auto;
   background-position: left bottom, 0 10px, 0 0, left top;

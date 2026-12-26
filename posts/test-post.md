@@ -8,4 +8,4 @@ yooooo! this post is written in markdown, so use those rules.
 
 images work too, just point at the file:
 
-![reco crying](recocry.PNG "pain")
+![reco crying](assets/misc/recocry.PNG "pain")
