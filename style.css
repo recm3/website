@@ -283,9 +283,13 @@ body::after {bottom: 0;}
 /* ABOUT PAGE */
 .about-layout {
   display: flex;
-  align-items: center; /* vertically centers the text next to the image */
+  align-items: flex-start; /* vertically centers the text next to the image */
   gap: 40px;
   padding: 30px 0;
+}
+
+.about-text {
+  flex: 1;
 }
 
 .about-layout img {
@@ -293,11 +297,6 @@ body::after {bottom: 0;}
   max-width: 431px; /* me.PNG's real width, so it never gets blurry */
   height: auto;
   flex-shrink: 0;
-}
-
-.about-layout p {
-  flex: 1; /* text takes the remaining space */
-  margin: 0;
 }
 
 /* BLOG PAGE*/
