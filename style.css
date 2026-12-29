@@ -145,7 +145,7 @@ body::after {bottom: 0;}
   min-width: 0;
   position: sticky;
   padding: 0;
-  top: 0px;
+  top: 5px;
   align-self: start;
   height: calc(100vh - 10px);
   box-sizing: border-box;
