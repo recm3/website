@@ -144,7 +144,8 @@ body::after {bottom: 0;}
   grid-area: picture;
   min-width: 0;
   position: sticky;
-  top: 5px;
+  padding: 0;
+  top: 0px;
   align-self: start;
   height: calc(100vh - 10px);
   box-sizing: border-box;
@@ -154,8 +155,9 @@ body::after {bottom: 0;}
 .picture img {
   display: block;
   width: 100%;
-  max-height: calc(100vh - 10px); /* never taller than window */
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .menu nav {
